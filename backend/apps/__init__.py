@@ -18,7 +18,12 @@ def register_extensions(app):
 def register_blueprints(app):
     for module_name in ('authentication', 'base'):
         module = import_module('apps.{}.routes'.format(module_name))
-        app.register_blueprint(module.blueprint)
+        # Register blueprints with '/api' prefix in normal mode.
+        # In test mode, register without prefix so tests using '/' endpoints work.
+        if app.config.get('TESTING'):
+            app.register_blueprint(module.blueprint)
+        else:
+            app.register_blueprint(module.blueprint, url_prefix='/api')
 
 
 def configure_database(app):

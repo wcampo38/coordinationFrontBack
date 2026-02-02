@@ -39,8 +39,11 @@ def has_permission(model, method):
     # return current_user.is_authenticated
 
 @blueprint.route('/company/', endpoint='company-without-id', methods=['GET'])
+@swag_from('swagger/company_without_id_specs.yml', endpoint='base_blueprint.company-without-id', methods=['GET'])
 @blueprint.route('/company/<int:cmp_id>', endpoint='company-with-id', methods=['GET'])
+@swag_from('swagger/company_with_id_specs.yml', endpoint='base_blueprint.company-with-id', methods=['GET'])
 @blueprint.route('/company/', endpoint='company-create', methods=['POST'])
+@swag_from('swagger/company_create_specs.yml', endpoint='base_blueprint.company-create', methods=['POST'])
 def company(cmp_id=None):
     if not has_permission('Company', request.method):
         return "You need to be authenticated", 401
@@ -54,6 +57,8 @@ def company(cmp_id=None):
                 qs = qs.filter(expression)
         if cmp_id is not None:
             instance = Company.query.get(cmp_id)
+            if instance is None:
+                return jsonify(None)
             return jsonify(instance.serialize)
         else:
             return jsonify(data=[i.serialize for i in qs.all()])
@@ -88,6 +93,8 @@ def product(product_id=None):
                 qs = qs.filter(expression)
         if product_id is not None:
             instance = Product.query.get(product_id)
+            if instance is None:
+                return jsonify(None)
             return jsonify(instance.serialize)
         else:
             return jsonify(data=[i.serialize for i in qs.all()])

@@ -21,7 +21,7 @@ class Product(db.Model):
 
 
     def __repr__(self):
-        return f"{self.customer} - {self.circuit} - {self.period}"
+        return f"{self.name} - {self.comment} - {self.quantity}"
 
     @property
     def serialize(self):

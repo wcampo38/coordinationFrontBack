@@ -1,0 +1,31 @@
+Get a Company by ID endpoint
+---
+tags:
+  - Companies
+parameters:
+  - name: cmp_id
+    in: path
+    type: integer
+    required: true
+    description: The company ID
+definitions:
+  Company:
+    type: object
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      created_at:
+        type: string
+      updated_at:
+        type: string
+responses:
+  200:
+    description: Company object
+    schema:
+      $ref: '#/definitions/Company'
+    examples:
+      - {"id": 1, "name": "Acme Corp", "created_at": "19 Jan 2026 - 15:20:30", "updated_at": "19 Jan 2026 - 15:20:30"}
+  404:
+    description: Company not found

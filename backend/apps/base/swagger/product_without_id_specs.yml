@@ -19,7 +19,7 @@ definitions:
   Products:
     type: array
     items:
-      $ref: '#/definitions/Company'
+      $ref: '#/definitions/Product'
 responses:
   200:
     description: A list of Products

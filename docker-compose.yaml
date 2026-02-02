@@ -64,7 +64,7 @@ services:
     restart: unless-stopped
     build: ./frontend
     ports:
-      - 3000:3000
+      - 3001:3000
     depends_on:
       - backend_tp_coord_front_back
     develop:
@@ -76,6 +76,24 @@ services:
           path: ./frontend/src/styles
         - action: rebuild
           path: ./frontend/package*.json
+    networks:
+      - course_tp_coord_front_back
+
+  hasura_tp_coord_front_back:
+    container_name: hasura_tp_coord_front_back
+    image: hasura/graphql-engine:latest
+    restart: unless-stopped
+    environment:
+      HASURA_GRAPHQL_DATABASE_URL: postgresql://postgres:postgres@db_tp_coord_front_back:5432/course_fullstack
+      HASURA_GRAPHQL_ENABLE_CONSOLE: "true"
+      HASURA_GRAPHQL_DEV_MODE: "true"
+      HASURA_GRAPHQL_ADMIN_SECRET: ${HASURA_ADMIN_SECRET}
+      HASURA_GRAPHQL_JWT_SECRET: '{"type":"HS256","key":"${JWT_SECRET_KEY}"}'
+    ports:
+      - 8080:8080
+    depends_on:
+      db_tp_coord_front_back:
+        condition: service_healthy
     networks:
       - course_tp_coord_front_back
 
